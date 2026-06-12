@@ -26,6 +26,9 @@ void setup()
 // This function is required by the Arduino framework and runs in an infinite loop after setup() is called
 void loop()
 {
+
+  MQTTManager::loop();
+  
     controller.buttonState = digitalRead(Pins::buttonPin);
 
     if (controller.buttonState == LOW)
