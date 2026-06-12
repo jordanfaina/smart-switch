@@ -1,4 +1,4 @@
-function toggle() {
+function toggleLight() {
     const button = document.getElementById("lightButton");
     const bulbIcon = document.getElementById("bulbIcon");
 
