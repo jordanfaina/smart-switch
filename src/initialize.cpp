@@ -55,6 +55,9 @@ void Initialize::run(Controller &controller)
 
   controller.lightState = (light > 5);
 
+  Serial.print("Light level: ");
+  Serial.println(light);
+
   if (controller.lightState)
   {
     Serial.println("Room is lit");
@@ -66,7 +69,7 @@ void Initialize::run(Controller &controller)
 
   delay(100);
 
-  if (controller.lightState)
+    if (controller.lightState)
   {
     digitalWrite(Pins::ledPin, LOW);
     Serial.println("Switch is on");

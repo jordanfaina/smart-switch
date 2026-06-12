@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "Controller.h"
+#include "MQTTManager.h"
 #include "Pins.h"
 
 Controller controller;
@@ -14,6 +15,9 @@ void setup()
 
     pinMode(Pins::ledPin, OUTPUT);
     pinMode(Pins::buttonPin, INPUT_PULLUP);
+
+    MQTTManager::setController(
+        &controller);
 
     controller.initialize();
 }

@@ -11,7 +11,7 @@ void Toggle::run(Controller &controller, const char *source)
 {
   controller.lightState = !controller.lightState;
 
-  controller.servoVal = abs(controller.servoVal - 33);
+  controller.servoVal = abs(controller.servoVal - 55);
   controller.servo.write(controller.servoVal);
 
   digitalWrite(Pins::ledPin, controller.lightState ? LOW : HIGH);
