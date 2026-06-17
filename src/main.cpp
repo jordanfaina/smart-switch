@@ -37,29 +37,3 @@ void loop()
         delay(500);
     }
 }
-
-/*
-#include <Arduino.h>
-#include <ESP32Servo.h>
-#include "pins.h"
-#include "initialize.h"
-#include "toggle.h"
-
-void setup() {
-  Serial.begin(9600);
-
-  myservo.attach(Pins::servoPin);
-  pinMode(Pins::ledPin, OUTPUT);
-  pinMode(Pins::buttonPin, INPUT_PULLUP);
-
-  initialize();
-}
-
-void loop() {
-  buttonState = digitalRead(Pins::buttonPin);
-  if (buttonState == LOW) {
-    toggle();
-    delay(500);
-  }
-}
-*/

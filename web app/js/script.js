@@ -1,3 +1,4 @@
+// JavaScript for controlling the light button and updating the UI based on backend state
 async function toggleLight() {
     console.log("BUTTON CLICKED");
 
@@ -15,13 +16,16 @@ async function toggleLight() {
     const button = document.getElementById("lightButton");
     const bulbIcon = document.getElementById("bulbIcon");
 
+    // Toggle button state in UI immediately for responsiveness
     button.classList.toggle("off");
 
+    // Update bulb icon based on new state of the button
     bulbIcon.src = button.classList.contains("off")
         ? "images/bulb-off.png"
         : "images/bulb.png";
 }
 
+// Base URL for backend API. This is the IP address of the machine running the Flask server (in this case, the local IP of the Raspberry Pi).
 const API_BASE = "http://192.168.0.57:5000";
 
 // Update UI from real device state
@@ -29,6 +33,7 @@ function updateUI(data) {
     const button = document.getElementById("lightButton");
     const bulbIcon = document.getElementById("bulbIcon");
 
+    // Update button and icon based on the light state received from the backend
     if (data.light_state) {
         button.classList.remove("off");
         bulbIcon.src = "images/bulb.png";
@@ -38,14 +43,16 @@ function updateUI(data) {
     }
 }
 
-// Poll backend for latest state
+// Poll backend for latest state and update UI accordingly
 async function pollState() {
     try {
+        // Fetch the latest state from the backend
         const res = await fetch(`${API_BASE}/state`);
         const data = await res.json();
 
         updateUI(data);
     } catch (err) {
+        // Log error but don't update UI if fetch fails
         console.error("State fetch failed:", err);
     }
 }

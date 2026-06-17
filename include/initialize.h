@@ -13,16 +13,3 @@ public:
 private:
     static void tripleFlash();
 };
-
-/*
-class Initialize {
-public:
-    Servo myservo;
-    int buttonState;
-    int lastButtonState = 0;
-    int servoVal = 0;
-    bool lightState;
-    void tripleFlash();
-    void initialize();
-};
-*/

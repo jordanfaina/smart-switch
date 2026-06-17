@@ -11,7 +11,7 @@ void Toggle::run(Controller &controller, const char *source)
 {
   controller.lightState = !controller.lightState;
 
-  controller.servoVal = abs(controller.servoVal - 55);
+  controller.servoVal = abs(controller.servoVal - 35);
   controller.servo.write(controller.servoVal);
 
   digitalWrite(Pins::ledPin, controller.lightState ? LOW : HIGH);
@@ -32,20 +32,3 @@ void Toggle::run(Controller &controller, const char *source)
 
   MQTTManager::publish("edge_device/data_logs", payload.c_str());
 }
-
-/*
-void Toggle::toggle() {
-  lightState = !lightState;
-
-  servoVal = abs(servoVal - 33);
-  myservo.write(servoVal);
-
-  if (lightState) {
-    digitalWrite(Pins::ledPin, LOW);
-    Serial.println("Switch is on");
-  } else {
-    digitalWrite(Pins::ledPin, HIGH);
-    Serial.println("Switch is off");
-  }
-}
-  */
