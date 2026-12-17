@@ -1,0 +1,72 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-transform: uppercase;
+}
+
+:root {
+    --accent: hsl(56, 86%, 55%);
+    --accent-highlight: hsl(56, 86%, 65%);
+    --accent-shadow: hsl(56, 86%, 45%);
+
+    --accent-dark: hsl(258, 87%, 35%);
+    --accent-dark-highlight: hsl(258, 87%, 45%);
+    --accent-dark-shadow: hsl(258, 87%, 25%);
+
+    --white: hsl(0, 0%, 98%);
+    --black: hsl(0, 0%, 3%);
+    --black-highlight: hsl(0, 0%, 10%);
+    --black-shadow: rgba(0, 0, 0, 0.7);
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: var(--white);
+}
+
+.button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: var(--black);
+    border: 2px solid var(--accent-shadow);
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.button:hover {
+    background: var(--accent-highlight);
+}
+
+/* OFF state */
+.button.off {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark-shadow);
+    color: var(--white);
+}
+
+.button.off:hover {
+    background: var(--accent-dark-highlight);
+}
+
+.button img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0.5rem;
+}

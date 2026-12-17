@@ -1,0 +1,1 @@
+sudo docker start swe-410 swe-410-web swe-410-mqtt
